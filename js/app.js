@@ -134,16 +134,16 @@
   function groupsHtml(day, numbered) {
     var out = "", shownGroups = 0;
     day.groups.forEach(function (g, gi) {
-      var cards = "";
-      g.videos.forEach(function (v, vi) { if (gradeMatch(v.grade)) cards += cardHtml(day, gi, vi, v); });
+      var cards = "", n = 0;
+      g.videos.forEach(function (v, vi) { if (gradeMatch(v.grade)) { cards += cardHtml(day, gi, vi, v); n++; } });
       if (!cards) return;
       shownGroups++;
       var head = g.name
         ? '<h3 class="group-title" data-tone="' + esc(day.id) + '">' + (numbered ? '<span class="num">' + (gi + 1) + "</span>" : "") + esc(g.name) + "</h3>"
         : "";
-      out += '<section class="group">' + head + '<div class="grid-wrap"><div class="grid">' + cards + "</div></div></section>";
+      out += '<section class="group" data-n="' + n + '">' + head + '<div class="grid">' + cards + "</div></section>";
     });
-    return { html: out, count: shownGroups };
+    return { html: out ? '<div class="grid-wrap"><div class="groups">' + out + "</div></div>" : "", count: shownGroups };
   }
 
   function filtersHtml() {
@@ -234,6 +234,22 @@
     });
   }
 
+  /* ---------- 분류 배치: 영상 수만큼 칸을 차지해 작은 분류끼리 옆에 놓이게 ---------- */
+  function layoutGroups() {
+    var outers = document.querySelectorAll(".groups");
+    Array.prototype.forEach.call(outers, function (o) {
+      var cols = getComputedStyle(o).gridTemplateColumns.split(" ").filter(Boolean).length || 1;
+      Array.prototype.forEach.call(o.children, function (g) {
+        var n = parseInt(g.getAttribute("data-n"), 10) || 1;
+        g.style.setProperty("--span", Math.min(n, cols));
+      });
+    });
+  }
+  var layoutTimer = null;
+  function scheduleLayout() { clearTimeout(layoutTimer); layoutTimer = setTimeout(layoutGroups, 60); }
+  window.addEventListener("resize", scheduleLayout);
+  if (window.ResizeObserver) { try { new ResizeObserver(scheduleLayout).observe(document.getElementById("main")); } catch (e) {} }
+
   /* ---------- 전체 렌더 ---------- */
   function render() {
     renderNav();
@@ -241,6 +257,7 @@
     var main = document.getElementById("main");
     var day = dayById(state.view);
     main.innerHTML = day ? renderDay(day) : renderAll();
+    layoutGroups();
     wireThumbs(main);
   }
 
@@ -313,6 +330,7 @@
   function setBoard(on) {
     state.board = on;
     document.body.classList.toggle("board", on);
+    layoutGroups();
     if (on && state.view === "all") { state.view = DATA.days[0].id; render(); }
   }
   document.getElementById("boardBtn").addEventListener("click", function () {

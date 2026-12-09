@@ -169,7 +169,8 @@ main{padding:14px clamp(14px,2.4vw,32px) 8px}
 }
 .filter-btn[aria-pressed="true"]{background:#2f4f8a; border-color:#2f4f8a; color:#fff}
 
-.group{margin-bottom:14px}
+.group{grid-column:span var(--span,1); min-width:0}
+.group-title{min-height:24px}
 .group-title{
   display:flex; align-items:center; gap:8px; margin:0 0 8px; font-size:16px; font-weight:800; color:var(--ink);
 }
@@ -185,12 +186,14 @@ main{padding:14px clamp(14px,2.4vw,32px) 8px}
 }
 .day-block-title small{font-family:var(--body-font); font-size:14px; color:var(--ink-2); font-weight:700}
 
+/* 바깥 .groups 격자가 열 수를 정하고, 영상이 적은 분류는 옆으로 나란히 놓임 */
 .grid-wrap{container-type:inline-size}
-.grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
-@container (max-width:519px){ .grid{grid-template-columns:1fr} }
-@container (min-width:520px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@container (min-width:820px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@container (min-width:1080px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.groups{display:grid; gap:18px 14px; grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+@container (max-width:519px){ .groups{grid-template-columns:1fr} }
+@container (min-width:520px){ .groups{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@container (min-width:820px){ .groups{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@container (min-width:1080px){ .groups{grid-template-columns:repeat(4,minmax(0,1fr))} }
+.grid{display:grid; gap:14px; grid-template-columns:repeat(var(--span,1),minmax(0,1fr))}
 
 .empty{
   padding:20px; text-align:center; color:var(--ink-3); background:#fff; border:1px dashed #cfdbea; border-radius:14px; font-weight:600;
@@ -320,9 +323,12 @@ body.board .vbtn{font-size:16.5px; padding:10px 8px}
 body.board .badge{font-size:15px}
 body.board .thumb .play{width:78px; height:78px; margin:-39px 0 0 -39px}
 body.board .thumb .play svg{width:34px; height:34px}
+body.board .groups{column-gap:18px}
 body.board .grid{gap:18px}
-@container (min-width:820px){ body.board .grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@container (min-width:1500px){ body.board .grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+body.board .thumb.is-fallback .play{width:44px; height:44px; margin:0}
+body.board .thumb.is-fallback .play svg{width:18px; height:18px}
+@container (min-width:820px){ body.board .groups{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@container (min-width:1500px){ body.board .groups{grid-template-columns:repeat(4,minmax(0,1fr))} }
 body.board .board-exit{display:inline-flex}
 
 /* ============ 반응형 ============ */
