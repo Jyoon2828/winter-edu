@@ -1,7 +1,7 @@
 /* =========================================================
    겨울방학 사전 생활교육 데이터
    - 다음 학년도·여름방학에는 이 파일만 고치면 됩니다.
-   - grade 값: "low"(저학년) | "mid"(중학년) | "high"(고학년) | "all"(전 학년) | "none"(대상 미지정)
+   - grade 값: "low"(저학년) | "mid"(중학년) | "high"(고학년) | "midhigh"(중·고학년) | "all"(전 학년) | "none"(대상 미지정)
    - titleVerified: true  = 유튜브 실제 영상 제목을 확인해 넣은 것
                     false = 제목을 확인하지 못해 교육 주제에 맞춘 안내용 제목
    - note: 카드에 따로 보여 줄 안내(예: "5분까지 시청")
@@ -160,7 +160,10 @@ window.EDU_DATA = {
               grade: "all", desc: "겨울철에 일어나기 쉬운 안전사고와 예방법을 살펴봐요." },
             { id: "yZ-bF8on_DI", titleVerified: true,
               title: "[방학 중 생활안전] 01. 교통안전(동동이와 송송이의 슬기로운 방학생활)",
-              grade: "all", desc: "방학 중 지켜야 할 교통안전 수칙을 알아봐요." }
+              grade: "all", desc: "방학 중 지켜야 할 교통안전 수칙을 알아봐요." },
+            { id: "sJTbjzjD0j4", titleVerified: true,
+              title: "[초등 4~6학년] 교통사고 NO! 보행자 안전수칙! (화면해설)",
+              grade: "midhigh", desc: "길을 걸을 때 꼭 지켜야 할 보행자 안전수칙을 알아봐요." }
           ]
         },
         {
@@ -265,7 +268,10 @@ window.EDU_DATA = {
               grade: "high", desc: "인터넷에서 지켜야 할 예절(네티켓)을 알아봐요." },
             { id: "IOsiz2ScKrE", titleVerified: false,
               title: "디지털 예절 교육 영상",
-              grade: "all", desc: "온라인에서 서로 존중하는 디지털 예절을 알아봐요." }
+              grade: "all", desc: "온라인에서 서로 존중하는 디지털 예절을 알아봐요." },
+            { id: "tJLgLKHz0sA", titleVerified: true,
+              title: "[초등편] 웹드라마로 배우는 디지털 미디어 리터러시",
+              grade: "all", desc: "웹드라마를 보며 디지털 미디어를 바르게 이용하는 방법을 생각해요." }
           ]
         }
       ],

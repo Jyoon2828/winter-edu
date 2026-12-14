@@ -226,6 +226,7 @@ main{padding:14px clamp(14px,2.4vw,32px) 8px}
 .badge.g-low{background:#fff1c9; color:#8a6512}
 .badge.g-mid{background:#d8f3ea; color:#1f7a60}
 .badge.g-high{background:#e3dcfb; color:#5a45a8}
+.badge.g-midhigh{background:linear-gradient(90deg,#d8f3ea,#e3dcfb); color:#3f5a8a}
 .badge.g-all{background:#dff1fb; color:#2f6c99}
 .badge.g-none{background:#f0f2f6; color:#6a7390}
 .badge.note{background:#ff8a8a; color:#fff}

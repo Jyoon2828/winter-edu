@@ -27,7 +27,7 @@
   var PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>';
   var YT = '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-  var GRADE_LABEL = { low: "저학년", mid: "중학년", high: "고학년", all: "전 학년", none: "대상 미지정" };
+  var GRADE_LABEL = { low: "저학년", mid: "중학년", high: "고학년", midhigh: "중·고학년", all: "전 학년", none: "대상 미지정" };
   var FILTERS = [
     { key: "all", label: "전체" },
     { key: "low", label: "저학년(1~2학년)" },
@@ -73,7 +73,10 @@
   function ytUrl(id) { return "https://www.youtube.com/watch?v=" + encodeURIComponent(id); }
   function vKey(dayId, gi, vi, id) { return dayId + ":" + gi + ":" + vi + ":" + id; }
   function dayById(id) { for (var i = 0; i < DATA.days.length; i++) if (DATA.days[i].id === id) return DATA.days[i]; return null; }
-  function gradeMatch(g) { return state.grade === "all" || g === state.grade || g === "all" || g === "none" || !g; }
+  function gradeMatch(g) {
+    if (state.grade === "all" || g === state.grade || g === "all" || g === "none" || !g) return true;
+    return g === "midhigh" && (state.grade === "mid" || state.grade === "high");
+  }
 
   /* ---------- 상단 진행률 ---------- */
   function renderProgress() {
