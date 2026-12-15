@@ -239,8 +239,9 @@
     var link = ok ? ' href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer"' : "";
     var stu = q.studentUrl || q.url || "";
     var qr = /^https:\/\//.test(stu) ? qrSvg(stu) : "";
-    var qrBlock = qr ? '<figure class="quiz-qr"><div class="qr-box">' + qr + "</div>" +
-      "<figcaption><b>학생 입장용 QR</b>태블릿·휴대폰 카메라로 찍으면<br>퀴즈 화면이 열려요</figcaption></figure>" : "";
+    var qrBlock = qr ? '<figure class="quiz-qr"><button type="button" class="qr-box" id="qrOpen" aria-label="QR 코드 크게 보기">' + qr +
+      '<span class="qr-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></button>' +
+      "<figcaption><b>학생 입장용 QR</b>태블릿·휴대폰 카메라로 찍으면<br>퀴즈 화면이 열려요 · 누르면 크게 보여요</figcaption></figure>" : "";
     var topics = DATA.days.map(function (d) {
       return '<li data-tone="' + esc(d.id) + '"><span class="ico">' + (ICONS[d.icon] || "") + "</span><span><b>" +
         esc(d.label) + "</b>" + esc(d.short) + "</span></li>";
@@ -353,6 +354,28 @@
       if (card) card.classList.toggle("is-watched", on);
     }
   });
+
+  /* QR 확대 팝업 */
+  var qrModal = document.getElementById("qrModal");
+  function openQr() {
+    var q = DATA.quiz || {};
+    var stu = q.studentUrl || q.url || "";
+    document.getElementById("qrBig").innerHTML = qrSvg(stu);
+    document.getElementById("qrBigUrl").textContent = stu;
+    qrModal.hidden = false;
+    document.getElementById("qrClose").focus();
+  }
+  function closeQr() {
+    qrModal.hidden = true;
+    var b = document.getElementById("qrOpen");
+    if (b) b.focus();
+  }
+  document.getElementById("main").addEventListener("click", function (e) {
+    if (e.target.closest("#qrOpen")) openQr();
+  });
+  document.getElementById("qrClose").addEventListener("click", closeQr);
+  qrModal.addEventListener("click", function (e) { if (e.target === qrModal) closeQr(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !qrModal.hidden) closeQr(); });
 
   /* 초기화 확인 창 (confirm 대신 화면 안 대화상자) */
   var modal = document.getElementById("resetModal");
