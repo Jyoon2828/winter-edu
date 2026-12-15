@@ -23,6 +23,7 @@
     all:
       '<svg viewBox="0 0 48 48"><rect x="7" y="9" width="15" height="13" rx="4" fill="#9fc6ec"/><rect x="26" y="9" width="15" height="13" rx="4" fill="#c9b8f2"/><rect x="7" y="26" width="15" height="13" rx="4" fill="#9fdcc9"/><rect x="26" y="26" width="15" height="13" rx="4" fill="#ffc2cf"/><path d="M13 13.5v4l3.4-2z M32 13.5v4l3.4-2z M13 30.5v4l3.4-2z M32 30.5v4l3.4-2z" fill="#fff"/></svg>'
   };
+  ICONS.quiz = '<svg viewBox="0 0 48 48"><path d="M10 9h28a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H22l-8 7v-7h-4a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5z" fill="#ffd36b" stroke="#d69a3d" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 18.5a4 4 0 1 1 5.6 3.7c-1.2.5-1.6 1.2-1.6 2.3v.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="29" r="1.9" fill="#fff"/></svg>';
   var CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>';
   var YT = '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -100,6 +101,11 @@
     html += '<button type="button" role="tab" class="day-tab all-tab" data-tone="all" data-view="all" aria-selected="' +
       (state.view === "all") + '"><span class="ico">' + ICONS.all + '</span><span class="txt"><span class="date">전체 영상</span>' +
       '<span class="topic">5일 영상 모아 보기</span></span></button>';
+    if (DATA.quiz && DATA.quiz.url) {
+      html += '<button type="button" role="tab" class="day-tab quiz-tab" data-tone="quiz" data-view="quiz" aria-selected="' +
+        (state.view === "quiz") + '"><span class="ico">' + ICONS.quiz + '</span><span class="txt"><span class="date">확인퀴즈</span>' +
+        '<span class="topic">배운 내용 확인하기</span></span></button>';
+    }
     var nav = document.getElementById("dayNav");
     nav.innerHTML = html;
   }
@@ -211,6 +217,25 @@
       (body || '<p class="empty">선택한 학년에 해당하는 영상이 없어요.</p>') + "</section>";
   }
 
+  /* ---------- 확인퀴즈 화면 ---------- */
+  function renderQuiz() {
+    var q = DATA.quiz || {};
+    var ok = /^https:\/\//.test(q.url || "");
+    var link = ok ? ' href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer"' : "";
+    var topics = DATA.days.map(function (d) {
+      return '<li data-tone="' + esc(d.id) + '"><span class="ico">' + (ICONS[d.icon] || "") + "</span><span><b>" +
+        esc(d.label) + "</b>" + esc(d.short) + "</span></li>";
+    }).join("");
+    return '<section class="quiz-view" data-tone="quiz"><div class="quiz-card">' +
+      '<div class="quiz-art">' + ICONS.quiz + "</div>" +
+      '<div class="quiz-text"><p class="quiz-kicker">' + esc(q.service || "퀴즈") + "</p>" +
+      "<h2>" + esc(q.title || "확인퀴즈") + "</h2><p>" + esc(q.desc || "") + "</p>" +
+      (ok ? '<a class="quiz-go"' + link + ">" + YT.replace("<svg", '<svg aria-hidden="true"') + "퀴즈 시작하기</a>" +
+        '<p class="quiz-url">' + esc(q.url) + "</p>" : '<p class="empty">퀴즈 주소가 없어요.</p>') +
+      "</div></div>" +
+      '<div class="quiz-scope"><h3 class="sec-title">퀴즈 범위</h3><ul>' + topics + "</ul></div></section>";
+  }
+
   /* ---------- 섬네일: maxres → hq → 대체 카드 ---------- */
   function wireThumbs(root) {
     var imgs = root.querySelectorAll(".thumb img[data-id]");
@@ -259,7 +284,7 @@
     renderProgress();
     var main = document.getElementById("main");
     var day = dayById(state.view);
-    main.innerHTML = day ? renderDay(day) : renderAll();
+    main.innerHTML = day ? renderDay(day) : (state.view === "quiz" ? renderQuiz() : renderAll());
     layoutGroups();
     wireThumbs(main);
   }

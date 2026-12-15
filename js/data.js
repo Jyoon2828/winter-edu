@@ -24,6 +24,14 @@ window.EDU_DATA = {
     life:      { num: "109",       label: "자살예방 상담전화 (24시간)" }
   },
 
+  /* 확인퀴즈: 메인 화면의 '확인퀴즈' 탭에서 새 탭으로 열림 */
+  quiz: {
+    title: "겨울방학 안전교육 확인퀴즈",
+    url: "https://quiz.zep.us/play/L4lxed",
+    desc: "5일 동안 배운 겨울방학 생활교육 내용을 퀴즈로 확인해요.",
+    service: "ZEP QUIZ"
+  },
+
   days: [
     {
       id: "d1",
@@ -102,7 +110,10 @@ window.EDU_DATA = {
               grade: "low", desc: "눈 오는 날 안전과 겨울철 화상 사고 예방을 알아봐요." },
             { id: "rkS3tm2Lps0", titleVerified: true,
               title: "겨울철 안전 Top6 + 겨울 안전송까지!! | 어린이가 꼭 알아야 할 겨울안전수칙",
-              grade: "all", desc: "어린이가 꼭 알아야 할 겨울철 안전수칙을 노래와 함께 익혀요." }
+              grade: "all", desc: "어린이가 꼭 알아야 할 겨울철 안전수칙을 노래와 함께 익혀요." },
+            { id: "6URfl_P8Nd4", titleVerified: true,
+              title: "겨울철 필수 안전교육(빙판길 낙상, 핫팩 저온화상, 동상)ㅣ12월 1주 주간 학교안전 통신문",
+              grade: "all", desc: "빙판길 낙상, 핫팩 저온화상, 동상을 예방하는 방법을 알아봐요." }
           ]
         },
         {
