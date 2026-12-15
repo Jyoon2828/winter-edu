@@ -104,7 +104,7 @@
     if (DATA.quiz && DATA.quiz.url) {
       html += '<button type="button" role="tab" class="day-tab quiz-tab" data-tone="quiz" data-view="quiz" aria-selected="' +
         (state.view === "quiz") + '"><span class="ico">' + ICONS.quiz + '</span><span class="txt"><span class="date">확인퀴즈</span>' +
-        '<span class="topic">배운 내용 확인하기</span></span></button>';
+        '<span class="topic">배운 내용 확인</span></span></button>';
     }
     var nav = document.getElementById("dayNav");
     nav.innerHTML = html;
@@ -217,11 +217,30 @@
       (body || '<p class="empty">선택한 학년에 해당하는 영상이 없어요.</p>') + "</section>";
   }
 
+  /* ---------- QR 코드 (js/qrcode.js, 인터넷 연결 없이 생성) ---------- */
+  function qrSvg(text) {
+    try {
+      if (typeof window.qrcode !== "function") return "";
+      var qr = window.qrcode(0, "M");
+      qr.addData(text);
+      qr.make();
+      var n = qr.getModuleCount(), q = 4, size = n + q * 2, d = "";
+      for (var r = 0; r < n; r++) for (var c = 0; c < n; c++)
+        if (qr.isDark(r, c)) d += "M" + (c + q) + " " + (r + q) + "h1v1h-1z";
+      return '<svg viewBox="0 0 ' + size + " " + size + '" shape-rendering="crispEdges" role="img" aria-label="학생 입장용 퀴즈 QR 코드">' +
+        '<rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#1f2a44"/></svg>';
+    } catch (e) { return ""; }
+  }
+
   /* ---------- 확인퀴즈 화면 ---------- */
   function renderQuiz() {
     var q = DATA.quiz || {};
     var ok = /^https:\/\//.test(q.url || "");
     var link = ok ? ' href="' + esc(q.url) + '" target="_blank" rel="noopener noreferrer"' : "";
+    var stu = q.studentUrl || q.url || "";
+    var qr = /^https:\/\//.test(stu) ? qrSvg(stu) : "";
+    var qrBlock = qr ? '<figure class="quiz-qr"><div class="qr-box">' + qr + "</div>" +
+      "<figcaption><b>학생 입장용 QR</b>태블릿·휴대폰 카메라로 찍으면<br>퀴즈 화면이 열려요</figcaption></figure>" : "";
     var topics = DATA.days.map(function (d) {
       return '<li data-tone="' + esc(d.id) + '"><span class="ico">' + (ICONS[d.icon] || "") + "</span><span><b>" +
         esc(d.label) + "</b>" + esc(d.short) + "</span></li>";
@@ -232,7 +251,7 @@
       "<h2>" + esc(q.title || "확인퀴즈") + "</h2><p>" + esc(q.desc || "") + "</p>" +
       (ok ? '<a class="quiz-go"' + link + ">" + YT.replace("<svg", '<svg aria-hidden="true"') + "퀴즈 시작하기</a>" +
         '<p class="quiz-url">' + esc(q.url) + "</p>" : '<p class="empty">퀴즈 주소가 없어요.</p>') +
-      "</div></div>" +
+      "</div>" + qrBlock + "</div>" +
       '<div class="quiz-scope"><h3 class="sec-title">퀴즈 범위</h3><ul>' + topics + "</ul></div></section>";
   }
 

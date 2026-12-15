@@ -28,6 +28,7 @@ window.EDU_DATA = {
   quiz: {
     title: "겨울방학 안전교육 확인퀴즈",
     url: "https://quiz.zep.us/play/L4lxed",
+    studentUrl: "https://quiz.zep.us/play/L4lxed", // 학생 입장용 QR 코드에 담을 주소 (비우면 url 사용)
     desc: "5일 동안 배운 겨울방학 생활교육 내용을 퀴즈로 확인해요.",
     service: "ZEP QUIZ"
   },
